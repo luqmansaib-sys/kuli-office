@@ -1150,11 +1150,13 @@ export function layout(agents, leadId, teamOf, order) {
     ],
   };
   // Fun: the gym takes the garden at the west end of the corridor; karaoke, mini golf and darts share the new row (three zones, 12.3 wide each)
-  const fz0 = mainSouth + ANNEX, fz1 = fz0 + SOUTH, bay = width / 3, gymZ0 = mainSouth + 0.2, gx = room.x;
+  const fz0 = mainSouth + ANNEX, fz1 = fz0 + SOUTH, bay = width / 3;
+  // Gym: beside the snooker table in the recreation strip (south of the table, same strip width as the games)
+  const gz = northEdge + 5.4, gxm = zone;
   const fun = {
-    gym: { x: gx, z: (gymZ0 + fz0) / 2, w: room.w, d: fz0 - gymZ0,
-      solid: [[gx - 1.4, gymZ0 + 2.2, 0.9, 1.9], [gx + 0.9, gymZ0 + 3.8, 1.3, 0.6], [gx - 1.5, gymZ0 + 6.8, 1.1, 0.7], [gx + 1.9, gymZ0 + 7.6, 0.4, 1.6]],
-      spots: [{ x: gx - 1.4, z: gymZ0 + 4.1, look: { x: gx - 1.4, z: gymZ0 + 2.2 } }, { x: gx + 0.9, z: gymZ0 + 5.2, look: { x: gx + 0.9, z: gymZ0 + 3.8 } }, { x: gx - 1.5, z: gymZ0 + 8.4, look: { x: gx - 1.5, z: gymZ0 + 6.8 } }] },
+    gym: { x: gxm, z: gz + 3, w: REC - 0.4, d: 6,
+      solid: [[gxm - 2.2, gz + 1.2, 0.9, 1.9], [gxm + 0.6, gz + 2.6, 1.3, 0.6], [gxm - 2.0, gz + 4.4, 1.1, 0.7], [gxm + 2.4, gz + 4.2, 0.4, 1.6]],
+      spots: [{ x: gxm - 2.2, z: gz + 3.1, look: { x: gxm - 2.2, z: gz + 1.2 } }, { x: gxm + 0.6, z: gz + 3.6, look: { x: gxm + 0.6, z: gz + 2.6 } }, { x: gxm - 2.0, z: gz + 5.6, look: { x: gxm - 2.0, z: gz + 4.4 } }] },
     karaoke: { x: -bay, z: fz0 + SOUTH / 2, w: bay, d: SOUTH,
       solid: [[-bay / 2, fz0 + 3.5, 0.12, SOUTH], [-bay, fz1 - 0.6, 3, 0.5]],
       spots: [{ x: -bay - 1.3, z: fz0 + 3, look: { x: -bay, z: fz1 - 0.6 } }, { x: -bay + 1.3, z: fz0 + 3, look: { x: -bay, z: fz1 - 0.6 } }] },
@@ -1927,6 +1929,14 @@ export function createOffice(stage, { onPick, teamOf, teamColour, teamOrder, saf
     const [dx, dz, dw, dd] = dart.solid[0];
     put(room, box(dw, 0.4, dd, 0.1), "#8a6a4f", dx, 0.3, dz);
     roomSign("DARTS", "#7a2e2e", dart.x, 2.2, fz1 - 0.05, 2.6);
+    }
+
+    // West annex: a small garden with a lawn, two planters and a bench. Visual only, people can walk on the lawn.
+    {
+      const gz0 = plan.mainSouth + 0.2, gz1 = plan.mainSouth + ANNEX, gx0 = plan.room.x, gzMid = (gz0 + gz1) / 2, gLen = gz1 - gz0;
+      put(room, box(plan.room.w - 0.1, 0.03, gLen - 0.1, 0.01), "#7fb86a", gx0, 0.02, gzMid, false);
+      for (const pz of [gz0 + 1.2, gz1 - 1.2]) { put(room, box(1.0, 0.3, 0.5, 0.03), "#8a5a3c", gx0, 0.15, pz); put(room, new THREE.SphereGeometry(0.4, 10, 8), "#3f8f3a", gx0, 0.6, pz); }
+      put(room, box(0.5, 0.12, 1.6, 0.03), "#9c7a4d", gx0 + 1.4, 0.45, gzMid);
     }
 
     // ---- (a) CANTEEN FOOD COURT ----
