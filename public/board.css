@@ -1,0 +1,40 @@
+#task-board {
+  width:min(1020px,94vw); max-height:86dvh; padding:clamp(16px,2.5vw,30px);
+  border:1px solid #ffffffcf; border-radius:24px; color:#133b3b;
+  background:rgba(241,249,247,.91); backdrop-filter:blur(22px) saturate(125%);
+  box-shadow:0 22px 90px #001f3540; overflow:auto; overscroll-behavior:contain;
+}
+#task-board::backdrop { background:#081e354d; backdrop-filter:blur(3px) }
+#task-board>div:first-child,#task-board h3 { display:flex; align-items:center; justify-content:space-between }
+#task-board h2 { font-size:26px; letter-spacing:-.6px; text-transform:none; margin:0; color:inherit }
+#task-board>p { color:#425e60; margin:6px 0 22px; font-size:14px }
+#task-board>div:last-child { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+#task-board section { background:#ffffff61; border:1px solid white; padding:12px; border-radius:17px; min-height:185px }
+#task-board h3 { color:var(--lane); font-size:17px; margin:0 2px 14px }
+#task-board h3 span { font-size:14px; background:var(--lane); color:white; padding:3px 9px; border-radius:20px }
+#task-board section>p { text-align:center; color:#587071; font-size:14px; margin:28px auto }
+#task-board article { background:#ffffffeb; padding:14px; border-radius:12px; box-shadow:0 2px 7px #1529390f; overflow-wrap:anywhere; margin-top:9px }
+#task-board article p { margin:7px 0 0; font-size:15px; line-height:1.45 }
+#task-board strong { font-size:14px; color:var(--lane) }
+#task-board small { background:#ffebc8; color:#74370d; padding:3px 6px; border-radius:6px; margin-left:8px }
+@media(max-width:700px) {
+  #task-board>div:last-child { grid-template-columns:1fr }
+  #task-board section { min-height:0 }
+  #task-board section>p { margin:8px }
+  #tools button { padding:5px 7px }
+}
+
+/* --- Polish, 2026-12-30 --- */
+#task-board article{border:1px solid #13525214}
+#task-board section>p{border:1px dashed #13525233; border-radius:12px; padding:14px 8px; margin:8px 0}
+/* Night matches the Today panel */
+body[data-sky=night] #task-board { background:rgba(18,27,40,.93); color:#f3f6fa; border-color:#ffffff42; box-shadow:0 22px 90px #00000080 }
+body[data-sky=night] #task-board::backdrop { background:#060b147a }
+body[data-sky=night] #task-board>p { color:#c0cedd }
+body[data-sky=night] #task-board>div:first-child button { background:#ffffff1a; color:#f3f6fa; border-color:#ffffff38 }
+body[data-sky=night] #task-board section { background:#ffffff0f; border-color:#ffffff26 }
+body[data-sky=night] #task-board :is(h3,strong) { color:color-mix(in srgb,var(--lane) 45%,#fff) }
+body[data-sky=night] #task-board section>p { color:#c0cedd; border-color:#ffffff33 }
+body[data-sky=night] #task-board article { background:#ffffff14; border-color:#ffffff1f; box-shadow:none }
+body[data-sky=night] #task-board small { background:#8c641857; color:#ffd479 }
+body[data-sky=night] #task-board { color-scheme:dark }

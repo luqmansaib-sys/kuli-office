@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Kuli</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='4' width='12' height='9' rx='3' fill='%23214e4a'/%3E%3Ccircle cx='6' cy='8.5' r='1.3' fill='%23ffd479'/%3E%3Ccircle cx='10' cy='8.5' r='1.3' fill='%23ffd479'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="office.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="today.css">
+<link rel="stylesheet" href="agents.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Office Kuli</h1>
+    <p id="summary" role="status">Opening the office</p>
+  </div>
+  <time id="clock"></time>
+  <span class="top-bar" role="group" aria-label="Office top bar">
+    <button id="alerts" type="button" aria-pressed="false" title="Sounds: elevenlabs.io">Alerts off</button>
+    <button id="light" type="button" aria-pressed="false" title="Turns off shadows and checks less often. Reloads the page.">Light mode off</button>
+    <button id="view" type="button">Simple view</button>
+    <button id="connection" type="button">Connect OpenBot</button>
+  </span>
+</header>
+<p id="notice" class="notice" hidden></p>
+<div class="layout">
+  <button id="rail-toggle" type="button" aria-controls="rail" aria-expanded="false">☰ Channels</button>
+  <nav id="rail" aria-label="Channels and activity">
+    <section><h2>Channels</h2><div id="channels"></div><p id="channels-error" class="hint" hidden></p></section>
+    <section class="extra"><h2>Working now</h2><ul id="working"></ul></section>
+    <section class="extra grow"><h2>Latest hand-offs</h2><ul id="activity"></ul></section>
+    <section class="extra" id="usage" hidden><h2>Direct tasks this hour</h2><p id="usage-text"></p><progress id="usage-bar"></progress></section>
+  </nav>
+  <main>
+    <div id="quota" role="group" aria-label="AI plan quota left. Drag it, or use the arrow keys, to move it. Double-click to put it back."><div id="quota-row" title="Drag to move. Double-click to put it back."></div><div id="quota-tip" aria-hidden="true" hidden></div></div>
+    <div id="stage" hidden></div>
+    <div id="floor" hidden></div>
+    <div id="tools" role="group" aria-label="Staff and board tools" hidden><button id="inspect" type="button">Check on staff</button><button id="recentre" type="button">Reset view</button></div>
+  </main>
+  <section id="chat" class="side" aria-labelledby="chat-name">
+    <div class="panel-head"><div><h2 id="chat-name">Channel</h2><p id="chat-lead"></p></div>
+      <div class="head-tools"><button id="find-open" type="button" aria-expanded="false" title="Search these messages" aria-label="Search these messages"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg></button><button id="chat-min" class="min-button" type="button" title="Minimise chat" aria-label="Minimise chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5h10"/></svg></button><button id="chat-big" class="big-button" type="button" aria-pressed="false" title="Maximise the chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="out" d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/><path class="in" d="M16 9h-5V4M4 11h5v5M11 9l6-6M9 11l-6 6"/></svg><span class="hide">Maximise the chat</span></button></div></div>
+    <div id="find-bar" hidden><label for="find" class="hide">Search these messages</label><input id="find" type="search" placeholder="Search these messages" autocomplete="off"><small id="find-count" role="status"></small></div>
+    <div id="talk" class="messages" aria-live="polite"></div>
+    <button id="jump" type="button" hidden>Latest messages</button>
+    <form id="chat-form" class="composer">
+      <p id="replying" hidden><span></span><button type="button" id="reply-cancel" aria-label="Stop replying">&times;</button></p>
+      <div id="people" role="listbox" aria-label="Agents" hidden></div>
+      <div class="write">
+        <div id="say-files" class="tray"></div>
+        <label for="say" class="hide">Message</label>
+        <textarea id="say" rows="2" maxlength="20000" placeholder="What needs doing?" aria-controls="people"></textarea>
+        <div class="bar"><input id="say-pick" type="file" multiple hidden><button id="say-attach" class="icon" type="button" title="Add files (or paste or drop them)" aria-label="Add files"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 9.5 9 15a3.5 3.5 0 0 1-5-5l6.5-6.5a2.3 2.3 0 0 1 3.3 3.3L7.5 13a1.1 1.1 0 0 1-1.6-1.6L11 6.3"/></svg></button><label for="to" class="hide">Send to</label><select id="to" title="Send to"></select><button id="say-mic" class="icon" type="button" aria-pressed="false" title="Speak your message" aria-label="Speak your message" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button><button id="chat-send" class="primary">Send</button></div>
+      </div>
+      <p id="chat-error" class="error" role="alert"></p>
+      <small id="chat-hint">Enter to send, Alt + Enter for a new line, @ to name an agent</small>
+    </form>
+  </section>
+  <aside id="panel" class="side" hidden aria-labelledby="panel-name">
+    <div class="panel-head">
+      <div><h2 id="panel-name"></h2><p id="panel-title"></p></div>
+      <div class="head-tools"><button id="panel-min" class="min-button" type="button" title="Minimise chat" aria-label="Minimise chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5h10"/></svg></button><button id="panel-big" class="big-button" type="button" aria-pressed="false" title="Maximise the chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="out" d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/><path class="in" d="M16 9h-5V4M4 11h5v5M11 9l6-6M9 11l-6 6"/></svg><span class="hide">Maximise the chat</span></button><button id="panel-close" type="button" aria-label="Back to the channel">&times;</button></div>
+    </div>
+    <button id="panel-channel" type="button"></button>
+    <div class="tabs" id="tabs"></div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <form id="composer" class="composer">
+      <label for="task" id="task-label">New task</label>
+      <div class="write">
+        <div id="task-files" class="tray"></div>
+        <textarea id="task" rows="3" maxlength="20000"></textarea>
+        <div class="bar"><input id="task-pick" type="file" multiple hidden><button id="task-attach" class="icon" type="button" title="Add files (or paste or drop them)" aria-label="Add files"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 9.5 9 15a3.5 3.5 0 0 1-5-5l6.5-6.5a2.3 2.3 0 0 1 3.3 3.3L7.5 13a1.1 1.1 0 0 1-1.6-1.6L11 6.3"/></svg></button><span></span><button id="task-mic" class="icon" type="button" aria-pressed="false" title="Speak your message" aria-label="Speak your message" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button><button id="stop" type="button" class="danger" hidden>Stop</button><button id="send" class="primary">Give task</button></div>
+      </div>
+      <p id="send-error" class="error" role="alert"></p>
+      <small>Enter to send, Alt + Enter for a new line</small>
+    </form>
+  </aside>
+  <button id="chat-toggle" type="button" aria-label="Open chat" title="Open chat"><span aria-hidden="true">💬</span><span class="dot" hidden></span></button>
+</div>
+
+<dialog id="setup" aria-labelledby="setup-title">
+  <form id="setup-form">
+    <h2 id="setup-title">Connect OpenBot</h2>
+    <ol>
+      <li>In OpenBot, open <b>Server settings &gt; MCP access &gt; New connection</b>.</li>
+      <li>Name it <b>office</b> and choose the agents. A channel shows here only when all its agents are chosen.</li>
+      <li>Allow sending tasks, using channels, reading reply files and stopping tasks. The office needs nothing else.</li>
+      <li>Under <b>Where the app runs</b>, keep <b>On this server's computer</b>, then select <b>Create</b>.</li>
+      <li>Copy the API key and paste it here. OpenBot shows it only once.</li>
+    </ol>
+    <label for="key">API key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">The key is saved in your Windows user folder on this computer. The page can't read it back.</p>
+    <p id="setup-error" class="error" role="alert"></p>
+    <div class="row">
+      <button type="button" id="disconnect" class="danger">Remove key</button>
+      <span></span>
+      <button type="button" id="setup-close">Close</button>
+      <button class="primary" id="setup-save">Connect</button>
+    </div>
+  </form>
+</dialog>
+<script src="office.js" type="module"></script>
+<script src="board.js" type="module"></script>
+<script src="today.js" type="module"></script>
+<script src="agents.js" type="module"></script>
+</body>
+</html>
